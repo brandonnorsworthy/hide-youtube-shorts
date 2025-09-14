@@ -1,0 +1,63 @@
+/* Core: hide shorts shelves, reels, and items (home, channel, search) */
+ytd-reel-shelf-renderer,
+ytd-reel-shelf-surface-renderer,
+ytd-reel-item-renderer,
+ytd-reel-video-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-reel-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+/* Hide rich items that are explicitly tagged as shorts via overlay */
+ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"],
+ytd-thumbnail-overlay-inline-unplayable-renderer[overlay-style="SHORTS"] {
+  display: none !important;
+}
+
+/* Hide any anchors that navigate into /shorts (covers search, feed, channel videos) */
+a[href^="/shorts"],
+a[href*="://www.youtube.com/shorts/"],
+a[href*="://m.youtube.com/shorts/"] {
+  display: none !important;
+}
+
+/* Sidebar (full guide) */
+ytd-guide-entry-renderer[title*="Shorts" i],
+ytd-guide-entry-renderer a[title*="Shorts" i],
+ytd-guide-entry-renderer a[href^="/shorts"] {
+  display: none !important;
+}
+
+/* Mini-guide (collapsed sidebar) */
+ytd-mini-guide-entry-renderer[aria-label*="Shorts" i],
+ytd-mini-guide-entry-renderer a[aria-label*="Shorts" i],
+ytd-mini-guide-entry-renderer a[href^="/shorts"] {
+  display: none !important;
+}
+
+/* Home page sections sometimes render Shorts inside a generic “rich-section” */
+ytd-rich-section-renderer #contents ytd-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+/* Channel pages: “Shorts” tab and grid entries */
+tp-yt-paper-tab[title*="Shorts" i] {
+  display: none !important;
+}
+ytd-reel-shelf-renderer[is-shorts],
+ytd-grid-video-renderer a[href^="/shorts"] {
+  display: none !important;
+}
+
+/* Mobile m.youtube.com common targets */
+a[aria-label*="Shorts" i],
+ytm-reel-shelf-renderer,
+ytm-reel-item-renderer {
+  display: none !important;
+}
+
+/* Optional: if a row becomes empty, collapse leftover gaps */
+#contents:has(> ytd-reel-shelf-renderer),
+ytd-section-list-renderer:has(> ytd-reel-shelf-renderer) {
+  display: block !important; /* ensure layout stays sane */
+}
