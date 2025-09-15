@@ -1,0 +1,1 @@
+This extension is designed to hide YouTube Shorts from appearing on the YouTube website. Thats literally it.
